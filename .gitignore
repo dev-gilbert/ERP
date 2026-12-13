@@ -1,0 +1,17 @@
+target/
+**/target/
+*.class
+*.log
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+.DS_Store
+Thumbs.db
+data/
+backups/
