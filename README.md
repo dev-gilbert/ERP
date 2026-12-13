@@ -1,57 +1,47 @@
 # Enterprise ERP
 
-A centralized, multi-company Enterprise Resource Planning platform built with Java, JavaFX, Spring Boot, and MySQL.
+A centralized, multi-company ERP platform built with Java, JavaFX, Spring Boot and MySQL.
 
-## Product direction
+## Approved architecture
+- Java 25 LTS and JavaFX 25 desktop client.
+- Spring Boot 3.5.x centralized backend.
+- MySQL 8.4 LTS with InnoDB.
+- REST/JSON API over HTTPS.
+- Modular monolith with shared-schema multi-tenancy.
+- Maven multi-module build and Flyway migrations.
+- Windows desktop first; Linux and macOS planned.
 
-- **Desktop client:** JavaFX, distributed first for Windows.
-- **Backend:** Java and Spring Boot, deployed centrally.
-- **Database:** MySQL 8.4 LTS with InnoDB.
-- **API:** Versioned REST/JSON over HTTPS.
-- **Architecture:** Modular monolith with explicit module boundaries.
-- **Tenant model:** Shared database/schema with backend-enforced company isolation.
-- **Build:** Maven multi-module project.
-- **Schema management:** Flyway migrations.
+The JavaFX client never connects directly to MySQL. Business operations pass through the backend. The backend enforces authorization and company data isolation.
 
-The JavaFX client never connects directly to MySQL. All business operations pass through the authenticated backend.
-
-## Project status
-
-**Phase 1: Engineering foundation** is the current milestone. It establishes the repository standards, documentation, build structure, backend health endpoint, desktop shell, local development environment, and CI checks. It does not yet implement production authentication or business modules.
+## Current milestone
+Phase 1: Engineering Foundation. It establishes documentation, build modules, a Spring Boot health API, JavaFX desktop shell, local MySQL environment, Flyway baseline and CI. It is not a production release and does not yet implement authentication or business modules.
 
 ## Start here
+1. Read the [engineering documentation index](docs/README.md).
+2. Review [product requirements](docs/01-product/PRODUCT_REQUIREMENTS.md).
+3. Review [system architecture](docs/02-architecture/SYSTEM_ARCHITECTURE.md).
+4. Review [module specifications](docs/02-architecture/MODULE_SPECIFICATIONS.md).
+5. Follow [development setup](docs/05-development/DEVELOPMENT_SETUP.md).
+6. Follow the [Phase 1 runbook](docs/08-roadmap/PHASE_1_RUNBOOK.md).
 
-1. Read [the documentation index](docs/README.md).
-2. Review [the product requirements](docs/01-product/PRODUCT_REQUIREMENTS.md).
-3. Review [the system architecture](docs/02-architecture/SYSTEM_ARCHITECTURE.md).
-4. Follow [the development setup](docs/05-development/DEVELOPMENT_SETUP.md).
-5. Follow [the Phase 1 implementation plan](docs/08-roadmap/PHASE_1_FOUNDATION.md).
+## Repository layout
+- docs/: product, architecture, data, security, development and operations references.
+- erp-contracts/: shared API contracts.
+- erp-backend/: Spring Boot REST API.
+- erp-desktop/: JavaFX desktop client.
+- infrastructure/: local development infrastructure.
+- .github/workflows/: continuous integration.
+- pom.xml: Maven reactor parent.
 
-## Repository structure
-
-```text
-erp/
-├── docs/                 Product, architecture, database, security and delivery docs
-├── erp-backend/          Spring Boot REST API
-├── erp-desktop/          JavaFX desktop client
-├── erp-contracts/        Shared API contracts and enums
-├── infrastructure/       Local MySQL and deployment assets
-├── .github/workflows/    CI automation
-├── pom.xml               Maven parent
-└── mvnw / mvnw.cmd       Maven Wrapper
-```
-
-## Development principles
-
-- Preserve company and financial data integrity.
-- Enforce authorization in the backend, never only in the UI.
-- Use database constraints in addition to application validation.
-- Keep posted financial records immutable; correct them with reversals.
-- Use atomic transactions for business operations spanning modules.
-- Version all database changes with Flyway.
-- Never commit credentials, tokens, production data, or private customer documents.
-- Make every architectural change reviewable and document significant decisions in ADRs.
+## Engineering principles
+- Protect company data and financial integrity.
+- Enforce authorization in the backend, not only in the UI.
+- Use database constraints alongside application validation.
+- Treat posted financial records as immutable; correct with reversals.
+- Use atomic transactions for business postings.
+- Version schema changes with Flyway.
+- Never commit credentials, tokens, production data or private customer documents.
+- Record significant architectural decisions as ADRs.
 
 ## License
-
-The project license has not yet been selected. Until a license is added, all rights remain reserved by the repository owner.
+No open-source license has been selected. All rights remain reserved by the repository owner until a license is explicitly added.
