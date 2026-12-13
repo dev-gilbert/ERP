@@ -21,8 +21,10 @@ docker compose --env-file .env -f infrastructure/compose.yaml up -d
 docker compose --env-file .env -f infrastructure/compose.yaml ps
 Wait for healthy status.
 
-## Build all modules
-mvn -B -ntp clean verify
+## Build and install project modules locally
+mvn -B -ntp clean install
+
+This installs the root parent POM and all three project modules into the local Maven repository.
 
 ## Start backend (PowerShell)
 $env:ERP_DB_USERNAME = "erp_app"
@@ -32,10 +34,6 @@ mvn -pl erp-backend spring-boot:run
 Check http://localhost:8080/api/v1/system/health. A healthy local response has status UP.
 
 ## Start JavaFX desktop (second terminal)
-First install the shared contracts artifact into your local Maven repository:
-mvn -pl erp-contracts install
-
-Then launch the desktop module:
 mvn -pl erp-desktop javafx:run
 
 Click Check backend connection. It should display the backend health response. The health request runs on a background task and should not freeze the UI.
