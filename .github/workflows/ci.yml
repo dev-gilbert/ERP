@@ -70,3 +70,9 @@ jobs:
 
           cat health.json
           grep -q '"status":"UP"' health.json
+
+          MYSQL_CONTAINER_ID="$(docker ps -q --filter 'ancestor=mysql:8.4' | head -n 1)"
+          test -n "$MYSQL_CONTAINER_ID"
+          MIGRATION_VERSION="$(docker exec "$MYSQL_CONTAINER_ID" mysql -u erp_app -perp_ci_password erp -Nse "SELECT version FROM flyway_schema_history WHERE version = '1' AND success = 1")"
+          test "$MIGRATION_VERSION" = "1"
+          echo "Verified Flyway migration V1."
