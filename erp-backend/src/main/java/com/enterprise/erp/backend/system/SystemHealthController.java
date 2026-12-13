@@ -12,11 +12,13 @@ import java.util.Map;
 @RequestMapping("/api/v1/system")
 public class SystemHealthController {
     private final HealthEndpoint healthEndpoint;
-    @Value("${spring.application.name:enterprise-erp-backend}")
-    private String applicationName;
+    private final String applicationName;
 
-    public SystemHealthController(HealthEndpoint healthEndpoint) {
+    public SystemHealthController(
+            HealthEndpoint healthEndpoint,
+            @Value("${spring.application.name:enterprise-erp-backend}") String applicationName) {
         this.healthEndpoint = healthEndpoint;
+        this.applicationName = applicationName;
     }
 
     @GetMapping("/health")

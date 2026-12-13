@@ -21,7 +21,7 @@ class SystemHealthControllerTest {
         HealthEndpoint healthEndpoint = mock(HealthEndpoint.class);
         when(healthEndpoint.health()).thenReturn(Health.up().build());
         mockMvc = MockMvcBuilders.standaloneSetup(
-                new SystemHealthController(healthEndpoint)).build();
+                new SystemHealthController(healthEndpoint, "enterprise-erp-backend")).build();
     }
 
     @Test
